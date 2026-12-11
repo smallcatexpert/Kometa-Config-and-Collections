@@ -1,4 +1,15 @@
 collections:
+  Cloverfield:
+    tmdb_movie:
+      - 7191  # Cloverfield (2008)
+      - 333371  # 10 Cloverfield Lane (2016)
+      - 384521  # The Cloverfield Paradox (2018)
+    summary: "The Cloverfield franchise spans a monster attack in New York City, a tense standoff in an underground bunker, and a space station experiment that fractures reality."
+    collection_mode: default  # To adhere to library settings
+    collection_order: release  # Order by release date
+    sync_mode: sync  # Sync items; remove those not matching the builder
+    sort_title: "Cloverfield"
+
   Dollars:
     tmdb_movie:
       - 391  # A Fistful of Dollars (1964)
