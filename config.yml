@@ -22,7 +22,7 @@ libraries:
         managed: true
         configured:  # Leave blank to include both configured and unconfigured collections.
         less: 2
-        ignore_empty_smart_collections: true
+        ignore_empty_smart_collections: false
     collection_files:
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/custom-collection.yml
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/fel-mel-collection.yml
@@ -35,7 +35,7 @@ libraries:
         managed: true
         configured:  # Leave blank to include both configured and unconfigured collections.
         less: 2
-        ignore_empty_smart_collections: true
+        ignore_empty_smart_collections: false
     collection_files:
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/custom-collection.yml
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/reference-audio-video-collection.yml
@@ -64,10 +64,10 @@ settings:
   prioritize_assets: false
   dimensional_asset_rename: false
   download_url_assets: false
-  show_missing_assets: true
+  show_missing_assets: false
   show_missing_season_assets: false
   show_missing_episode_assets: false
-  show_asset_not_needed: true
+  show_asset_not_needed: false
   sync_mode: sync
   default_collection_order:
   item_refresh_delay: 0
