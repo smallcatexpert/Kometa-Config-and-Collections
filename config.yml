@@ -67,9 +67,9 @@ notifiarr:
   apikey: "<<NOTIFIARR_API_KEY>>"
 
 webhooks:
-  changes:
-  delete:
-  error:
-  run_end:
-  run_start:
-  version:
+  changes: notifiarr
+  delete: notifiarr
+  error: notifiarr
+  run_end: notifiarr
+  run_start: notifiarr
+  version: notifiarr
