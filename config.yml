@@ -88,7 +88,7 @@ settings:
   ignore_imdb_ids:
   playlist_sync_to_users:
   playlist_exclude_users:
-  playlist_report: true
+  playlist_report: false
   custom_repo:
   overlay_artwork_filetype: webp_lossy
   overlay_artwork_quality: 90
