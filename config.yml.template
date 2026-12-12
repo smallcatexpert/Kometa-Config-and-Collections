@@ -11,7 +11,9 @@ libraries:
     operations:
       delete_collections:
         managed: true
+        configured:  # Leave blank to include both configured and unconfigured collections.
         less: 2
+        ignore_empty_smart_collections: true
     collection_files:
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/custom-collection.yml
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/fel-mel-collection.yml
@@ -22,7 +24,9 @@ libraries:
     operations:
       delete_collections:
         managed: true
+        configured:  # Leave blank to include both configured and unconfigured collections.
         less: 2
+        ignore_empty_smart_collections: true
     collection_files:
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/custom-collection.yml
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/reference-audio-video-collection.yml
@@ -33,6 +37,7 @@ libraries:
       show_unmanaged: true
 
 settings:
+  verify_ssl: true
   asset_directory:
   minimum_items: 2
   delete_below_minimum: true
