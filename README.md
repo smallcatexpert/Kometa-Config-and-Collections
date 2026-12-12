@@ -1,6 +1,6 @@
 # Kometa Config and Collections
 
-Kometa manages collections in my Plex movie libraries and reports unmanaged collections in my TV library. PosterFlow handles artwork. The [config template](config.yml.template) uses collection files from this repository and has no overlay files or asset directory configured.
+Kometa manages collections in my Plex movie libraries and reports unmanaged collections in my TV library. PosterFlow handles artwork. The [configuration](config.yml) uses collection files from this repository and has no overlay files or asset directory configured.
 
 ## Collections
 
@@ -11,14 +11,21 @@ Kometa manages collections in my Plex movie libraries and reports unmanaged coll
 | [Dolby Vision FEL and MEL](fel-mel-collection.yml) | Full Enhancement Layer (FEL) and Minimum Enhancement Layer (MEL) | Radarr tags `fel` and `mel` |
 | [Home theater reference collections](reference-audio-video-collection.yml) | Reference Audio, Reference Video, and Ultimate Bass | Curated TMDb lists with corresponding Radarr item tags |
 
-Each collection needs at least two matching movies in the same Plex library. Kometa syncs membership and removes configured collections once they fall below two matches. The library cleanup also removes Plex collections marked as Kometa-managed that contain fewer than two items. Manual collections outside the configured builders are left alone.
+Each movie collection needs at least two matching movies in the same Plex library. Kometa syncs membership and removes configured collections once they fall below two matches. The library cleanup also removes Plex collections marked as Kometa-managed that contain fewer than two items. Manual collections outside the configured builders are left alone.
 
 The franchise file uses TMDb membership and leaves artwork to PosterFlow. It adds *A Quiet Place: Day One* to **A Quiet Place** and *Prometheus* to **Alien** by movie ID. Title overrides include **Star Wars** and **Hercule Poirot**.
 
+## What Kometa changes
+
+- **Radarr and Sonarr** — Automatic additions, upgrades, and searches are disabled. Kometa preserves monitoring for existing titles. If you enable additions later, new Radarr movies will be monitored with minimum availability set to `released`, and Sonarr will monitor all episodes of new shows.
+- **Radarr tags** — FEL and MEL read existing tags. The reference collections apply `reference-audio`, `reference-video`, and `ultimate-bass` to matching movies in Radarr.
+- **Notifiarr** — Kometa sends collection changes, deletions, errors, run starts, run completions, and version notices. Clear an event’s value under `webhooks` to silence it.
+- **Playlists** — The server-wide playlist report is disabled.
+
 ## Set up on Unraid
 
-1. Back up your existing Kometa config. Copy [`config.yml.template`](config.yml.template) to `config.yml` in the Unraid appdata folder mapped to the Kometa container's `/config`.
-2. Match `Movies`, `Movies HD`, and `TV Shows` to your Plex library names. The template loads FEL and MEL in `Movies` only. `TV Shows` is available for Sonarr and Tautulli and reports unmanaged collections without changing them.
+1. Back up your existing Kometa config. Copy [`config.yml`](config.yml) into the Unraid appdata folder mapped to the Kometa container's `/config`.
+2. Match `Movies`, `Movies HD`, and `TV Shows` to your Plex library names. The config loads FEL and MEL in `Movies` only. `TV Shows` is available for Sonarr and Tautulli and reports unmanaged collections without changing them.
 3. Set these environment variables on the Kometa container. Keep the real values in Unraid.
 
    | Variable | Value |
@@ -40,9 +47,15 @@ The franchise file uses TMDb membership and leaves artwork to PosterFlow. It add
 
    Without Radarr, remove the `radarr` block and the FEL/MEL file entry. To keep the reference collections without Radarr, use a local copy of their YAML with the `item_radarr_tag` lines removed and point both libraries to that copy.
 
-   Remove the `sonarr`, `tautulli`, or `notifiarr` block for any of those services you don't use. If your Sonarr version uses language profiles, adjust `language_profile` to match your setup. Webhook events are blank by default. To route an event to Notifiarr, set its value to `notifiarr` in your local config, for example `error: notifiarr` under `webhooks`.
+   Remove the `sonarr` or `tautulli` block if you skip that service. If your Sonarr version uses language profiles, adjust `language_profile` to match your setup. If you skip Notifiarr, remove both `notifiarr` and the `webhooks` block that routes events to it.
 
-4. Start Kometa and check the log after its first run. The collection URLs track `main`, so merged changes are picked up on the next run.
+4. Start Kometa and check the log after its first run.
+
+## Keeping Unraid in sync
+
+Kometa reads the collection files from `main` on each run. GitHub may cache a previous version for a few minutes after a merge.
+
+Kometa reads `/config/config.yml` locally. When you update [`config.yml`](config.yml) on GitHub, apply the same edits to your Unraid copy. If you fork this repository, change the collection URLs in both movie libraries to point to your fork.
 
 ### Move artwork to PosterFlow
 
