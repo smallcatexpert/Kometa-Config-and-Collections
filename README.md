@@ -13,7 +13,7 @@ Kometa manages collections in my Plex movie libraries and reports unmanaged coll
 
 Each collection needs at least two matching movies in the same Plex library. Kometa syncs membership and removes configured collections once they fall below two matches. The library cleanup also removes Plex collections marked as Kometa-managed that contain fewer than two items. Manual collections outside the configured builders are left alone.
 
-The franchise file uses TMDb membership without pulling in TMDb collection artwork. It preserves the configured Hercule Poirot title and uses TMDb's groupings. The built-in franchise preset's extra movies and merged groups are no longer applied, so some memberships may change on the first run.
+The franchise file uses TMDb membership and leaves artwork to PosterFlow. It adds *A Quiet Place: Day One* to **A Quiet Place** and *Prometheus* to **Alien** by movie ID. Title overrides include **Star Wars** and **Hercule Poirot**.
 
 ## Set up on Unraid
 
