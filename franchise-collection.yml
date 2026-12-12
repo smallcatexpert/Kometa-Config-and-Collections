@@ -13,6 +13,9 @@ dynamic_collections:
     template: franchise
     remove_suffix: Collection
     exclude:
+      # TMDb movie metadata references these unavailable collection IDs.
+      - "1797552"  # Star Wars Anthology
+      - "1025281"  # Constantine
       - Cloverfield
       - Cloverfield Collection
       - Dollars Collection
