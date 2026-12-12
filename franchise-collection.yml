@@ -1,6 +1,9 @@
 templates:
   franchise:
+    optional:
+      - extra_movies
     tmdb_collection: "<<value>>"
+    tmdb_movie: "<<extra_movies>>"
     collection_order: release
     sync_mode: sync
 
@@ -17,8 +20,14 @@ dynamic_collections:
       - The Dollars Trilogy
       - The Man with No Name Collection
       - Grindhouse Collection
+    template_variables:
+      extra_movies:
+        8091:  # Alien
+          - 70981  # Prometheus (2012)
+        521226:  # A Quiet Place
+          - 762441  # A Quiet Place: Day One (2024)
     title_override:
-      10: "Star Wars: Skywalker Saga"
+      10: Star Wars
       535313: Godzilla (MonsterVerse)
       535790: Godzilla (Anime)
       735384: Hercule Poirot
