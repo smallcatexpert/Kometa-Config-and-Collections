@@ -2,7 +2,6 @@
 plex:
   url: "<<PLEX_URL>>"
   token: "<<PLEX_TOKEN>>"
-
   timeout: 60
   verify_ssl:
   db_cache:
@@ -69,13 +68,13 @@ settings:
   show_missing_season_assets: false
   show_missing_episode_assets: false
   show_asset_not_needed: true
-  sync_mode: append
+  sync_mode: sync
   default_collection_order:
   item_refresh_delay: 0
   delete_not_scheduled: false
   auto_sort_hubs:
   run_again_delay: 0
-  missing_only_released: false
+  missing_only_released: true
   only_filter_missing: false
   show_unmanaged: true
   show_unconfigured: true
@@ -105,7 +104,7 @@ radarr:
   monitor_existing: false
   ignore_cache: false
   monitor: true
-  availability: announced
+  availability: released
   tag:
   search: false
   radarr_path:
