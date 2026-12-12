@@ -12,6 +12,10 @@ dynamic_collections:
     type: tmdb_collection
     template: franchise
     remove_suffix: Collection
+    custom_keys: false
+    addons:
+      8091:  # Alien
+        - 135416  # Prometheus
     exclude:
       # TMDb movie metadata references these unavailable collection IDs.
       - "1797552"  # Star Wars Anthology
