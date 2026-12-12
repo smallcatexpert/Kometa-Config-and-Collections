@@ -18,8 +18,6 @@ dynamic_collections:
       - "1025281"  # Constantine
     template_variables:
       extra_movies:
-        8091:  # Alien
-          - 70981  # Prometheus (2012)
         521226:  # A Quiet Place
           - 762441  # A Quiet Place: Day One (2024)
     title_override:
