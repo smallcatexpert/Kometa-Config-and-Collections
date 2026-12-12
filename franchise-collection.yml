@@ -1,0 +1,24 @@
+templates:
+  franchise:
+    tmdb_collection: "<<value>>"
+    collection_order: release
+    sync_mode: sync
+
+dynamic_collections:
+  TMDb Collections:
+    type: tmdb_collection
+    template: franchise
+    remove_suffix: Collection
+    exclude:
+      - Cloverfield
+      - Cloverfield Collection
+      - Dollars Collection
+      - Dollars Trilogy
+      - The Dollars Trilogy
+      - The Man with No Name Collection
+      - Grindhouse Collection
+    title_override:
+      10: "Star Wars: Skywalker Saga"
+      535313: Godzilla (MonsterVerse)
+      535790: Godzilla (Anime)
+      735384: Hercule Poirot

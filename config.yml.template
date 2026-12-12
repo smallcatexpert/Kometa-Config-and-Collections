@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/kometa-team/kometa/nightly/json-schema/config-schema.json
+plex:
+  url: "<<PLEX_URL>>"
+  token: "<<PLEX_TOKEN>>"
+
+tmdb:
+  apikey: "<<TMDB_API_KEY>>"
+
+libraries:
+  Movies:
+    operations:
+      delete_collections:
+        managed: true
+        less: 2
+    collection_files:
+      - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/custom-collection.yml
+      - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/fel-mel-collection.yml
+      - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/reference-audio-video-collection.yml
+      - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/franchise-collection.yml
+
+  Movies HD:
+    operations:
+      delete_collections:
+        managed: true
+        less: 2
+    collection_files:
+      - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/custom-collection.yml
+      - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/reference-audio-video-collection.yml
+      - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/franchise-collection.yml
+
+  TV Shows:
+    settings:
+      show_unmanaged: true
+
+settings:
+  asset_directory:
+  minimum_items: 2
+  delete_below_minimum: true
+
+radarr:
+  url: "<<RADARR_URL>>"
+  token: "<<RADARR_API_KEY>>"
+  root_folder_path: "<<RADARR_ROOT_FOLDER>>"
+  quality_profile: "<<RADARR_QUALITY_PROFILE>>"
+  add_missing: false
+  add_existing: false
+
+sonarr:
+  url: "<<SONARR_URL>>"
+  token: "<<SONARR_API_KEY>>"
+  root_folder_path: "<<SONARR_ROOT_FOLDER>>"
+  quality_profile: "<<SONARR_QUALITY_PROFILE>>"
+  language_profile: English
+  add_missing: false
+  add_existing: false
+
+tautulli:
+  url: "<<TAUTULLI_URL>>"
+  apikey: "<<TAUTULLI_API_KEY>>"
+
+notifiarr:
+  apikey: "<<NOTIFIARR_API_KEY>>"
+
+webhooks:
+  changes:
+  delete:
+  error:
+  run_end:
+  run_start:
+  version:
