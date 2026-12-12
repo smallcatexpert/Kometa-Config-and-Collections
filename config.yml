@@ -2,18 +2,12 @@
 plex:
   url: "<<PLEX_URL>>"
   token: "<<PLEX_TOKEN>>"
-  timeout: 60
-  verify_ssl:
-  db_cache:
   clean_bundles: false
   empty_trash: false
   optimize: false
 
 tmdb:
   apikey: "<<TMDB_API_KEY>>"
-  language: en
-  cache_expiration: 60
-  region:
 
 libraries:
   Movies:
@@ -47,51 +41,13 @@ libraries:
 
 settings:
   verify_ssl: true
-  asset_directory:
+  sync_mode: sync
   minimum_items: 2
   delete_below_minimum: true
-
-  run_order:
-  - operations
-  - metadata
-  - collections
-  - overlays
-  cache: true
-  cache_expiration: 60
-  asset_folders: true
-  asset_depth: 0
-  create_asset_folders: false
-  prioritize_assets: false
-  dimensional_asset_rename: false
-  download_url_assets: false
-  show_missing_assets: false
-  show_missing_season_assets: false
-  show_missing_episode_assets: false
-  show_asset_not_needed: false
-  sync_mode: sync
-  default_collection_order:
-  item_refresh_delay: 0
-  delete_not_scheduled: false
-  auto_sort_hubs:
-  run_again_delay: 0
   missing_only_released: true
-  only_filter_missing: false
-  show_unmanaged: true
-  show_unconfigured: true
-  show_filtered: false
-  show_unfiltered: false
-  show_options: false
-  show_missing: true
-  save_report: false
-  tvdb_language: default
-  ignore_ids:
-  ignore_imdb_ids:
-  playlist_sync_to_users:
-  playlist_exclude_users:
+  show_missing_assets: false
+  show_asset_not_needed: false
   playlist_report: false
-  custom_repo:
-  overlay_artwork_filetype: webp_lossy
-  overlay_artwork_quality: 90
 
 radarr:
   url: "<<RADARR_URL>>"
@@ -102,13 +58,9 @@ radarr:
   add_existing: false
   upgrade_existing: false
   monitor_existing: false
-  ignore_cache: false
   monitor: true
   availability: released
-  tag:
   search: false
-  radarr_path:
-  plex_path:
 
 sonarr:
   url: "<<SONARR_URL>>"
@@ -120,15 +72,9 @@ sonarr:
   add_existing: false
   upgrade_existing: false
   monitor_existing: false
-  ignore_cache: false
   monitor: all
-  series_type: standard
-  season_folder: true
-  tag:
   search: false
   cutoff_search: false
-  sonarr_path:
-  plex_path:
 
 tautulli:
   url: "<<TAUTULLI_URL>>"
