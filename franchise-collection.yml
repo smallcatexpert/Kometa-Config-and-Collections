@@ -16,13 +16,6 @@ dynamic_collections:
       # TMDb movie metadata references these unavailable collection IDs.
       - "1797552"  # Star Wars Anthology
       - "1025281"  # Constantine
-      - Cloverfield
-      - Cloverfield Collection
-      - Dollars Collection
-      - Dollars Trilogy
-      - The Dollars Trilogy
-      - The Man with No Name Collection
-      - Grindhouse Collection
     template_variables:
       extra_movies:
         8091:  # Alien
