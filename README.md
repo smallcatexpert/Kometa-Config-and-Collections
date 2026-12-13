@@ -1,6 +1,6 @@
 # Kometa Config and Collections
 
-Kometa manages collections in my Plex movie libraries and reports unmanaged collections in my TV library. PosterFlow handles artwork. The [configuration](config.yml) uses collection files from this repository and has no overlay files or asset directory configured.
+Kometa manages collections in my Plex movie libraries and reports unmanaged collections in my TV library. PosterFlow handles artwork. The [configuration](config.yml) uses collection files from this repository.
 
 ## Collections
 
@@ -56,7 +56,3 @@ The franchise file uses TMDb membership and leaves artwork to PosterFlow. It add
 Kometa reads the collection files from `main` on each run. GitHub may cache a previous version for a few minutes after a merge.
 
 Kometa reads `/config/config.yml` locally. When you update [`config.yml`](config.yml) on GitHub, apply the same edits to your Unraid copy. If you fork this repository, change the collection URLs in both movie libraries to point to your fork.
-
-### Move artwork to PosterFlow
-
-If Plex still has Kometa overlays, remove them before your first PosterFlow artwork sync. In your local config, temporarily add `remove_overlays: true` to each affected library, including `TV Shows` if applicable. Run Kometa with the original poster backups still in place, verify the overlays are gone, then remove the temporary settings and run PosterFlow for the libraries it should manage.
