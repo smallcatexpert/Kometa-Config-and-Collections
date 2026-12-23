@@ -19,10 +19,10 @@ libraries:
   Movies:
     operations:
       delete_collections:
-        managed: true
+        managed: true  # Limit cleanup to Kometa-managed collections
         configured:  # Leave blank to include both configured and unconfigured collections.
-        less: 2
-        ignore_empty_smart_collections: false
+        less: 2  # Remove collections with fewer than two items
+        ignore_empty_smart_collections: false  # Apply the same size check to smart collections
     collection_files:
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/custom-collection.yml
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/fel-mel-collection.yml
@@ -32,10 +32,10 @@ libraries:
   Movies HD:
     operations:
       delete_collections:
-        managed: true
+        managed: true  # Limit cleanup to Kometa-managed collections
         configured:  # Leave blank to include both configured and unconfigured collections.
-        less: 2
-        ignore_empty_smart_collections: false
+        less: 2  # Remove collections with fewer than two items
+        ignore_empty_smart_collections: false  # Apply the same size check to smart collections
     collection_files:
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/custom-collection.yml
       - url: https://raw.githubusercontent.com/smallcatexpert/Kometa-Config-and-Collections/main/reference-audio-video-collection.yml
@@ -48,14 +48,14 @@ libraries:
 settings:
   verify_ssl: true
   asset_directory:
-  minimum_items: 2
-  delete_below_minimum: true
+  minimum_items: 2  # Require two matches in the same library
+  delete_below_minimum: true  # Delete a collection when it falls below the minimum
 
   run_order:
-  - operations
-  - metadata
-  - collections
-  - overlays
+    - operations
+    - metadata
+    - collections
+    - overlays
   cache: true
   cache_expiration: 60
   asset_folders: true
@@ -68,13 +68,13 @@ settings:
   show_missing_season_assets: false
   show_missing_episode_assets: false
   show_asset_not_needed: false
-  sync_mode: sync
+  sync_mode: sync  # Add matches and remove items that no longer match
   default_collection_order:
   item_refresh_delay: 0
   delete_not_scheduled: false
   auto_sort_hubs:
   run_again_delay: 0
-  missing_only_released: true
+  missing_only_released: true  # Skip unreleased titles when processing missing items
   only_filter_missing: false
   show_unmanaged: true
   show_unconfigured: true
@@ -88,7 +88,7 @@ settings:
   ignore_imdb_ids:
   playlist_sync_to_users:
   playlist_exclude_users:
-  playlist_report: false
+  playlist_report: false  # Skip the server-wide playlist report
   custom_repo:
   overlay_artwork_filetype: webp_lossy
   overlay_artwork_quality: 90
@@ -101,10 +101,10 @@ radarr:
   add_missing: false
   add_existing: false
   upgrade_existing: false
-  monitor_existing: false
+  monitor_existing: false  # Preserve the monitoring status of existing titles
   ignore_cache: false
-  monitor: true
-  availability: released
+  monitor: true  # Monitor newly added movies
+  availability: released  # Set minimum availability for new Radarr movies
   tag:
   search: false
   radarr_path:
@@ -119,9 +119,9 @@ sonarr:
   add_missing: false
   add_existing: false
   upgrade_existing: false
-  monitor_existing: false
+  monitor_existing: false  # Preserve the monitoring status of existing titles
   ignore_cache: false
-  monitor: all
+  monitor: all  # Monitor all episodes of newly added series
   series_type: standard
   season_folder: true
   tag:
