@@ -5,9 +5,9 @@ collections:
       - 333371  # 10 Cloverfield Lane (2016)
       - 384521  # The Cloverfield Paradox (2018)
     summary: "The Cloverfield franchise spans a monster attack in New York City, a tense standoff in an underground bunker, and a space station experiment that fractures reality."
-    collection_mode: default  # To adhere to library settings
+    collection_mode: default  # Use the Plex library’s collection display setting
     collection_order: release  # Order by release date
-    sync_mode: sync  # Sync items; remove those not matching the builder
+    sync_mode: sync  # Add matches and remove items that no longer match
     sort_title: "Cloverfield"
 
   Dollars:
@@ -16,9 +16,9 @@ collections:
       - 938  # For a Few Dollars More (1965)
       - 429  # The Good, the Bad and the Ugly (1966)
     summary: "Sergio Leone's iconic Dollars Trilogy starring Clint Eastwood as the mysterious gunslinger the Man with No Name."
-    collection_mode: default  # To adhere to library settings
+    collection_mode: default  # Use the Plex library’s collection display setting
     collection_order: release  # Order by release date
-    sync_mode: sync  # Sync items; remove those not matching the builder
+    sync_mode: sync  # Add matches and remove items that no longer match
     sort_title: "Dollars"
 
   Grindhouse:
@@ -26,7 +26,7 @@ collections:
       - 1992  # Planet Terror (2007)
       - 1991  # Death Proof (2007)
     summary: "Robert Rodriguez's Planet Terror and Quentin Tarantino's Death Proof, the two films from the 2007 Grindhouse double feature."
-    collection_mode: default  # To adhere to library settings
+    collection_mode: default  # Use the Plex library’s collection display setting
     collection_order: release  # Order by release date
-    sync_mode: sync  # Sync items; remove those not matching the builder
+    sync_mode: sync  # Add matches and remove items that no longer match
     sort_title: "Grindhouse"

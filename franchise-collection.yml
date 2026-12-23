@@ -4,16 +4,16 @@ templates:
       - extra_movies
     tmdb_collection: "<<value>>"
     tmdb_movie: "<<extra_movies>>"
-    collection_order: release
-    sync_mode: sync
+    collection_order: release  # Order by release date
+    sync_mode: sync  # Add matches and remove items that no longer match
 
 dynamic_collections:
   TMDb Collections:
     type: tmdb_collection
     template: franchise
-    remove_suffix: Collection
+    remove_suffix: Collection  # Drop this suffix from generated Plex titles
     custom_keys: false
-    addons:
+    addons:  # Group the listed TMDb collections under their parent
       8091:  # Alien
         - 135416  # Prometheus
     exclude:
@@ -24,6 +24,6 @@ dynamic_collections:
       extra_movies:
         521226:  # A Quiet Place
           - 762441  # A Quiet Place: Day One (2024)
-    title_override:
+    title_override:  # Set Plex collection names by TMDb collection ID
       10: Star Wars
       735384: Hercule Poirot
